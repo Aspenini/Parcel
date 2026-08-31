@@ -2,6 +2,8 @@
 
 A scriptable installer and distribution builder for macOS.
 
+**[parcel.aspenini.com](https://parcel.aspenini.com)**
+
 Parcel turns finished software — applications, command-line tools, frameworks,
 plugins, support files — into native `.pkg` and `.dmg` releases. Instead of
 wiring together `pkgbuild`, `productbuild`, `productsign`, `hdiutil`,
