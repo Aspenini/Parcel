@@ -78,7 +78,7 @@ export function hero(): Html {
         </p>
 
         <div class="hero-actions">
-          ${button("Get started", "#quickstart", "primary")}
+          ${button("Get started", "#install", "primary")}
           ${button("View on GitHub", site.repository, "link")}
         </div>
 

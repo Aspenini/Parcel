@@ -58,6 +58,9 @@ The workflow builds with Bun, type-checks, and publishes `site/dist` with
   the domain setting when a deployment arrives without it, so it is written on
   every build from `site.customDomain` in `src/site.ts`.
 - **`.nojekyll`** stops Pages from running the output through Jekyll.
+- **`install.sh`** is copied from the repository root so
+  `https://parcel.aspenini.com/install.sh` is the script the homepage one-liner
+  pipes to `sh`.
 
 Changing the domain means editing `customDomain` and `url` in `src/site.ts`, and
 pointing DNS at GitHub Pages.

@@ -60,9 +60,9 @@ export function footer(): Html {
     {
       title: "Parcel",
       links: [
+        { label: "Install", href: "#install" },
         { label: "Overview", href: "#overview" },
         { label: "Configuration", href: "#configuration" },
-        { label: "Outputs", href: "#outputs" },
         { label: "Commands", href: "#commands" },
       ],
     },

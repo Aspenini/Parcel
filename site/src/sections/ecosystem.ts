@@ -7,6 +7,7 @@ import {
   accent,
   button,
   code,
+  commandLine,
   eyebrow,
   heading,
   lede,
@@ -158,22 +159,18 @@ export function commandReference(): Html {
 
 export function closing(): Html {
   return html`
-    <section class="section section--dark closing">
+    <section class="section section--dark closing" id="install">
       <div class="container container--narrow">
         <h2 class="headline reveal">${accent("Build it once.")}<br />Ship it properly.</h2>
         <p class="lede reveal">
-          Parcel is written in Swift, drives only Apple's own tools, and requires macOS 13 or later.
+          One command builds Parcel from source and puts it on your PATH. Requires macOS 13 or later
+          and the Swift compiler.
         </p>
-        ${code({
-          language: "bash",
-          source: `
-git clone ${site.repository}.git
-cd Parcel
-swift build -c release
-cp .build/release/parcel /usr/local/bin/parcel
-`,
-          fileName: "Install from source",
-        })}
+        ${commandLine(site.installCommand)}
+        <p class="band-note reveal">
+          Installs into <code>~/.parcel</code>. No sudo, and nothing is copied into
+          <code>/usr/local/bin</code>.
+        </p>
         <div class="closing-actions reveal">
           ${button("Open the repository", site.repository, "primary")}
           ${button("Read the documentation", `${site.repository}#readme`, "link")}

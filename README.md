@@ -19,21 +19,18 @@ bundler, or a build system.
 
 ## Install
 
-Build Parcel, then let it package itself:
-
 ```bash
-swift build -c release
-.build/release/parcel build packaging/release.parcel
+curl -fsSL https://parcel.aspenini.com/install.sh | sh
 ```
 
-That writes `dist/Parcel-0.1.0.pkg`. Open the package to install `parcel` into
-`/usr/local/bin`. After the first install, `parcel build` is enough.
+That builds Parcel from source and puts `parcel` on your PATH under
+`~/.parcel`. It does not need sudo and does not write to `/usr/local/bin`.
+Requires macOS 13 or later and the Swift compiler (Xcode Command Line Tools).
 
-To copy the binary by hand instead:
+From a checkout already on disk, the same script is enough:
 
 ```bash
-swift build -c release
-cp .build/release/parcel /usr/local/bin/parcel
+./install.sh
 ```
 
 Check that the machine is ready:
@@ -41,6 +38,17 @@ Check that the machine is ready:
 ```bash
 parcel doctor
 ```
+
+To produce a native installer package instead (after `parcel` is on PATH, or
+from the just-built binary):
+
+```bash
+swift build -c release
+.build/release/parcel build packaging/release.parcel
+```
+
+That writes `dist/Parcel-0.1.0.pkg`, which installs `parcel` into
+`/usr/local/bin` through the macOS Installer.
 
 ## Configuration files
 

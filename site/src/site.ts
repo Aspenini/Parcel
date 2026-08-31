@@ -9,6 +9,11 @@ export const site = {
   repository: "https://github.com/Aspenini/Parcel",
   url: "https://parcel.aspenini.com/",
   /**
+   * The advertised install one-liner. The script itself lives at the repo
+   * root and is copied into the published site as /install.sh.
+   */
+  installCommand: "curl -fsSL https://parcel.aspenini.com/install.sh | sh",
+  /**
    * Written into the published output so GitHub Pages keeps the custom domain
    * across deploys; without it the setting is cleared on the next publish.
    */

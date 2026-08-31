@@ -6,7 +6,7 @@
  * script.
  */
 
-import { mkdir, rm, writeFile } from "node:fs/promises";
+import { copyFile, mkdir, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 
 import { favicon, page, type Assets } from "./src/layout.ts";
@@ -100,6 +100,8 @@ async function build(): Promise<void> {
     writeFile(join(outputDirectory, ".nojekyll"), ""),
     // Keeps the custom domain configured across deployments.
     writeFile(join(outputDirectory, "CNAME"), `${site.customDomain}\n`),
+    // The rustup-style installer advertised as `curl …/install.sh | sh`.
+    copyFile(join(root, "..", "install.sh"), join(outputDirectory, "install.sh")),
   ]);
 
   const elapsed = (performance.now() - started).toFixed(0);
