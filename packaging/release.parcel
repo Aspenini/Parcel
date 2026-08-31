@@ -1,0 +1,37 @@
+# Native installer for Parcel itself.
+#
+# Bootstrap once from the Swift build, then Parcel can package later releases:
+#
+#   swift build -c release
+#   .build/release/parcel build packaging/release.parcel
+#
+# That writes dist/Parcel-0.1.0.pkg, which installs parcel into /usr/local/bin.
+# After the first install, `parcel build` is enough.
+#
+# For a signed, notarized release, set Sign=true on the payload and add:
+#
+#   [Signing]
+#   Enabled=true
+#   TeamID=YOURTEAMID
+#
+#   [Notarization]
+#   Enabled=true
+#   Profile=parcel-release
+
+[Package]
+Name=Parcel
+Identifier=com.aspenini.parcel
+Version=0.1.0
+OutputDirectory=../dist
+
+[Files]
+Source=../.build/release/parcel
+Destination=/usr/local/bin/parcel
+Mode=755
+
+[Installer]
+Welcome=resources/welcome.md
+Conclusion=resources/conclusion.md
+
+[PKG]
+Enabled=true

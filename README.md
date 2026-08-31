@@ -19,6 +19,18 @@ bundler, or a build system.
 
 ## Install
 
+Build Parcel, then let it package itself:
+
+```bash
+swift build -c release
+.build/release/parcel build packaging/release.parcel
+```
+
+That writes `dist/Parcel-0.1.0.pkg`. Open the package to install `parcel` into
+`/usr/local/bin`. After the first install, `parcel build` is enough.
+
+To copy the binary by hand instead:
+
 ```bash
 swift build -c release
 cp .build/release/parcel /usr/local/bin/parcel
