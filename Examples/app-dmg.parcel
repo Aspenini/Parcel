@@ -1,0 +1,34 @@
+# The usual drag-to-Applications disk image, with a background picture and
+# fixed icon positions.
+#
+#   parcel build Examples/app-dmg.parcel
+
+[Package]
+Name=MyApp
+Identifier=com.example.myapp
+Version=1.0.0
+OutputDirectory=../dist
+
+[Application]
+Source=../build/MyApp.app
+
+[Signing]
+Enabled=true
+TeamID=ABCDE12345
+
+[Notarization]
+Enabled=true
+Profile=parcel-release
+
+[PKG]
+Enabled=false
+
+[DMG]
+Enabled=true
+VolumeName=MyApp
+Layout=DragToApplications
+Background=resources/dmg-background.png
+WindowWidth=720
+WindowHeight=420
+AppPosition=180,200
+ApplicationsPosition=540,200

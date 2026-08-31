@@ -1,0 +1,54 @@
+# A customisable installer: a required application, an optional command-line
+# tool, and developer files that are off by default. The finished package is
+# wrapped in a disk image.
+#
+#   parcel build Examples/full-installer.parcel
+
+[Package]
+Name=MyApp
+Identifier=com.example.myapp
+Version=1.0.0
+OutputDirectory=../dist
+
+[Component "Application"]
+Source=../build/MyApp.app
+Destination=/Applications/MyApp.app
+Required=true
+
+[Component "CLI"]
+Source=../build/myapp
+Destination=/usr/local/bin/myapp
+Mode=755
+Sign=true
+Required=false
+Default=true
+
+[Component "Developer Tools"]
+Source=../build/developer/*
+Destination=/Library/Application Support/MyApp/Developer/
+Required=false
+Default=false
+
+[Scripts]
+PostInstall=scripts/postinstall.sh
+
+[Installer]
+Welcome=resources/welcome.md
+License=../LICENSE
+Conclusion=resources/finished.md
+
+[Signing]
+Enabled=true
+TeamID=ABCDE12345
+
+[Notarization]
+Enabled=true
+Profile=parcel-release
+
+[PKG]
+Enabled=true
+
+[DMG]
+Enabled=true
+Contents=PKG
+VolumeName=MyApp Installer

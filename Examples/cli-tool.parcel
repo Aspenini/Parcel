@@ -1,0 +1,27 @@
+# A command-line tool, installed into /usr/local/bin.
+# No .app bundle is involved.
+#
+#   parcel build Examples/cli-tool.parcel
+
+[Package]
+Name=MyTool
+Identifier=com.example.mytool
+Version=1.0.0
+OutputDirectory=../dist
+
+[Files]
+Source=../build/mytool
+Destination=/usr/local/bin/mytool
+Mode=755
+Sign=true
+
+[Signing]
+Enabled=true
+TeamID=ABCDE12345
+
+[Notarization]
+Enabled=true
+Profile=parcel-release
+
+[PKG]
+Enabled=true

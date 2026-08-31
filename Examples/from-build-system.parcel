@@ -1,0 +1,30 @@
+# A configuration that takes its metadata from a wrapping build system rather
+# than repeating it. Values arrive through --define, or through PARCEL_VAR_*
+# environment variables:
+#
+#   parcel build Examples/from-build-system.parcel \
+#     -D PackageName=quark \
+#     -D PackageVersion=1.2.0 \
+#     -D BuiltBinary=../target/release/quark
+
+[Package]
+Name={PackageName}
+Identifier=com.example.{PackageName}
+Version={PackageVersion}
+OutputDirectory=../dist
+
+[Files]
+Source={BuiltBinary}
+Destination=/usr/local/bin/{PackageName}
+Mode=755
+Sign=true
+
+[Signing]
+Enabled=true
+
+[Notarization]
+Enabled=true
+Profile=parcel-release
+
+[PKG]
+Enabled=true

@@ -1,0 +1,6 @@
+.build/
+.parcel/
+dist/
+*.xcodeproj
+.DS_Store
+target/
