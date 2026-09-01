@@ -1010,6 +1010,41 @@ html:not(.js) .copy {
   color: #30d158;
 }
 
+/* The one-liner is a dark pill on the statement bands; on light and muted
+   sections it has to pick up the surrounding tokens instead. */
+.section--light .command,
+.section--muted .command {
+  background: var(--surface);
+  border-color: var(--hairline);
+}
+
+.section--light .command-text,
+.section--muted .command-text {
+  color: var(--text);
+}
+
+.section--light .command-sigil,
+.section--muted .command-sigil {
+  color: var(--accent);
+}
+
+.section--light .command .copy,
+.section--muted .command .copy {
+  border-color: var(--hairline);
+  color: var(--text-secondary);
+}
+
+.section--light .command .copy:hover,
+.section--muted .command .copy:hover {
+  background: var(--surface-sunken);
+  color: var(--text);
+}
+
+.section--light .command .copy-done,
+.section--muted .command .copy-done {
+  color: #1d8f3f;
+}
+
 .band-note {
   max-width: 34rem;
   margin: 2.25rem auto 0;
@@ -1430,6 +1465,15 @@ html:not(.js) .copy {
 .duo--offset {
   gap: clamp(1.75rem, 4vw, 3.25rem);
   align-items: center;
+}
+
+.rust-install {
+  margin-top: 2rem;
+}
+
+.rust-install .panel-note {
+  margin-top: 0.75rem;
+  max-width: 40rem;
 }
 
 .panel {

@@ -14,6 +14,12 @@ export const site = {
    */
   installCommand: "curl -fsSL https://parcel.aspenini.com/install.sh | sh",
   /**
+   * The Cargo plugin. The crate is `parcel-cargo`; the binary it installs is
+   * `cargo-parcel`, so `cargo parcel` works as a subcommand.
+   */
+  cargoCrate: "parcel-cargo",
+  cargoInstallCommand: "cargo install parcel-cargo",
+  /**
    * Written into the published output so GitHub Pages keeps the custom domain
    * across deploys; without it the setting is cleared on the next publish.
    */

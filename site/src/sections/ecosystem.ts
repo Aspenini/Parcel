@@ -61,9 +61,17 @@ export function rust(): Html {
       ${heading(html`Cargo already knows.<br />${accent("So stop repeating yourself.")}`)}
       ${lede(
         html`Parcel is build-system independent and needs no integration to be useful. For Rust there is a
-        companion subcommand, <code>cargo-parcel</code>, that reads Cargo's own metadata and hands it over.
-        For a normal command-line crate, this is the whole setup:`,
+        companion subcommand, <code>cargo-parcel</code>, published as the
+        <code>${site.cargoCrate}</code> crate. It reads Cargo's own metadata and hands it over.`,
       )}
+
+      <div class="rust-install">
+        ${commandLine(site.cargoInstallCommand)}
+        <p class="panel-note reveal">
+          The crate is <code>${site.cargoCrate}</code>. Parcel itself still needs to be on
+          <code>PATH</code>.
+        </p>
+      </div>
 
       <div class="duo duo--offset">
         <div class="reveal">
