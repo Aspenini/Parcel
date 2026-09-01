@@ -161,8 +161,9 @@ build_parcel() {
     _src="$1"
     say "building (swift build -c release)"
     # Compiler chatter must not land on stdout: the caller captures the
-    # binary path from this function.
-    if ! swift build -c release --package-path "$_src" >&2; then
+    # binary path from this function. stdin is closed so SwiftPM cannot
+    # stall on a keypress at "Write swift-version-….txt".
+    if ! swift build -c release --package-path "$_src" </dev/null >&2; then
         err "swift build failed"
         exit 1
     fi

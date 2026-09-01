@@ -46,7 +46,7 @@ public struct BuildPipeline {
 
         console.step("Staging")
         let plan = try console.indented { try stager.stage() }
-        try console.indented {
+        console.indented {
             for item in plan.allItems {
                 console.line(console.dim(FileSystem.displayPath(item.source) + "  →  " + item.installPath))
             }
