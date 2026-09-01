@@ -4,7 +4,7 @@ A Cargo subcommand that packages Rust projects as native macOS releases using
 [Parcel](../README.md).
 
 ```bash
-cargo install --path .
+cargo install parcel-cargo
 cargo parcel pkg
 ```
 

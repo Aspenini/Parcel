@@ -318,6 +318,7 @@ Rust projects there is a companion Cargo subcommand, [`cargo-parcel`](cargo-parc
 which supplies the metadata Cargo already records:
 
 ```bash
+cargo install parcel-cargo
 cargo parcel pkg --release
 ```
 
